@@ -1,0 +1,30 @@
+import { Request, Response } from "express";
+import { createTitle } from "../models/titleModel";
+
+export function titleCreating(req: Request, res: Response): void {
+    try {
+        const { name, type, release_year } = req.body;
+        const userId = req.user?.userId;
+        if (!userId) {
+            res.status(401).json({message: "please sign in"})
+            return;
+        }
+        const newTitle = createTitle(name, type, release_year, userId);
+        if (!newTitle) {
+            res.status(400).json({message: "Something happened during creation of the title"});
+            return;
+        }
+        res.status(201).json({message: "Title created"});
+    } catch (error) {
+        console.log("error:", error);
+
+        if (
+            error instanceof Error && 
+            "code" in error && error.code === "SQLITE_CONSTRAINT_UNIQUE"
+        ) {
+            res.status(409).json({message: "This title already exists"})
+            return;
+        }
+        res.status(500).json({message: "Something went wrong, please try again later"})
+    }   
+} 

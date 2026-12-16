@@ -1,0 +1,31 @@
+import db from "../config/db";
+import { Title } from "../types/title";
+
+export function createTitle(name: string, type: string, release_year: string, created_by: number): number | bigint {
+   const stmt = db.prepare(`INSERT INTO titles (name, type, release_year, created_by) VALUES (?, ?, ?, ?)` );
+   const info = stmt.run(name, type, release_year, created_by);
+   return info.lastInsertRowid;
+}
+
+
+export function updateTitle(name: string, type: string, release_year: string, id: number): boolean {
+   const stmt = db.prepare(`UPDATE titles SET name = ?, type = ?, release_year = ? WHERE id = ?` );
+   const info = stmt.run(name, type, release_year, id);
+   return info.changes > 0;
+}
+
+export function findTitleById(id: number): Title | undefined {
+    const stmt = db.prepare(`SELECT * FROM titles WHERE id = ?`);
+    const info = stmt.get(id);
+    return info as Title;
+} 
+
+
+//c:\Users\zonu\AppData\Local\Packages\Microsoft.ScreenSketch_8wekyb3d8bbwe\TempState\Recordings\20261214-2351-02.3080939.mp4   
+
+
+
+
+
+
+
