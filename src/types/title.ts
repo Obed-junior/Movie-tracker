@@ -4,5 +4,5 @@ export interface Title {
   name: string,
   type: string,
   release_year: number,
-  created_by: string
+  created_by: number
 }

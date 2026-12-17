@@ -1,14 +1,20 @@
 import db from "../config/db";
 import { Title } from "../types/title";
 
-export function createTitle(name: string, type: string, release_year: string, created_by: number): number | bigint {
+export function createTitle(name: string, type: string, release_year: number, created_by: number): number | bigint {
    const stmt = db.prepare(`INSERT INTO titles (name, type, release_year, created_by) VALUES (?, ?, ?, ?)` );
    const info = stmt.run(name, type, release_year, created_by);
    return info.lastInsertRowid;
 }
 
+export function findTitleByAll(name: string, type: string, release_year: number): Title | undefined {
+   const stmt = db.prepare(`SELECT * FROM titles WHERE name = ? COLLATE NOCASE AND type = ? AND release_year = ?`);
+   const info = stmt.get(name, type, release_year);
+   return info as Title;
+}
 
-export function updateTitle(name: string, type: string, release_year: string, id: number): boolean {
+
+export function updateTitle(name: string, type: string, release_year: number, id: number): boolean {
    const stmt = db.prepare(`UPDATE titles SET name = ?, type = ?, release_year = ? WHERE id = ?` );
    const info = stmt.run(name, type, release_year, id);
    return info.changes > 0;

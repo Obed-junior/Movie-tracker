@@ -26,7 +26,7 @@ db.exec(`
     )
     `);
     db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_titles_unique
-        ON titles (name COLLATE NOCASE, type COLLATE NOCASE, release_year)`)
+        ON titles (name COLLATE NOCASE, type COLLATE NOCASE, release_year)`);
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS watch_entries (

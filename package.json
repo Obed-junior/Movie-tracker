@@ -1,9 +1,9 @@
 {
-  "name": "Football-squad-builder",
+  "name": "Movie-tracker",
   "version": "1.0.0",
-  "description": "Football squad builder app",
+  "description": "Movie-tracker app",
   "license": "ISC",
-  "author": "zonu Obed Kwame Junior",
+  "author": "Obed Kwame Junior",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {

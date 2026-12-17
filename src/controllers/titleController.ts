@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { createTitle } from "../models/titleModel";
+import { createTitle, findTitleByAll } from "../models/titleModel";
 
 export function titleCreating(req: Request, res: Response): void {
     try {
@@ -9,6 +9,13 @@ export function titleCreating(req: Request, res: Response): void {
             res.status(401).json({message: "please sign in"})
             return;
         }
+
+        const existingTitle = findTitleByAll(name, type, release_year);
+        if (existingTitle) {
+            res.status(409).json({message: "Same Title already exists, try another"});
+            return;
+        }
+
         const newTitle = createTitle(name, type, release_year, userId);
         if (!newTitle) {
             res.status(400).json({message: "Something happened during creation of the title"});
