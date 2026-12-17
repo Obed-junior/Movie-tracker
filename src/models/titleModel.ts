@@ -10,7 +10,7 @@ export function createTitle(name: string, type: string, release_year: number, cr
 export function findTitleByAll(name: string, type: string, release_year: number): Title | undefined {
    const stmt = db.prepare(`SELECT * FROM titles WHERE name = ? COLLATE NOCASE AND type = ? AND release_year = ?`);
    const info = stmt.get(name, type, release_year);
-   return info as Title;
+   return info as Title | undefined;
 }
 
 
@@ -20,14 +20,18 @@ export function updateTitle(name: string, type: string, release_year: number, id
    return info.changes > 0;
 }
 
+export function getAllTitles(): Title[] {
+   const stmt = db.prepare(`SELECT * FROM titles`);
+   const info = stmt.all();
+   return info as Title[];
+}
 export function findTitleById(id: number): Title | undefined {
     const stmt = db.prepare(`SELECT * FROM titles WHERE id = ?`);
     const info = stmt.get(id);
-    return info as Title;
+    return info as Title | undefined;
 } 
 
-
-//c:\Users\zonu\AppData\Local\Packages\Microsoft.ScreenSketch_8wekyb3d8bbwe\TempState\Recordings\20261214-2351-02.3080939.mp4   
+   
 
 
 

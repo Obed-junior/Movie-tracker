@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { createTitle, findTitleByAll } from "../models/titleModel";
+import { createTitle, findTitleByAll, getAllTitles } from "../models/titleModel";
 
 export function titleCreating(req: Request, res: Response): void {
     try {
@@ -35,3 +35,16 @@ export function titleCreating(req: Request, res: Response): void {
         res.status(500).json({message: "Something went wrong, please try again later"})
     }   
 } 
+
+export function getTitles(req: Request, res: Response): void {
+    try {
+        const titles = getAllTitles();
+        res.status(200).json(titles);
+        return;
+    } catch (error) {
+        console.log("error:", error);
+        res.status(500).json({message: "something went wrong fetching titles, try again"});
+        return;
+    }
+    
+}
