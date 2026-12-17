@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
-import { createTitle, findTitleByAll, getAllTitles } from "../models/titleModel";
+import { createTitle, findTitleByAll, findTitleById, getAllTitles } from "../models/titleModel";
+
 
 export function titleCreating(req: Request, res: Response): void {
     try {
@@ -47,4 +48,29 @@ export function getTitles(req: Request, res: Response): void {
         return;
     }
     
+}
+
+export function titleById(req: Request, res: Response): void {
+    try {
+        if (!req.params || typeof req.params.id !== "string") {
+        res.status(400).json({message: "INVALID_INPUT"});
+        return;
+        } 
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id)) {
+        res.status(400).json({message: "INVALID_INPUT"});
+        return;
+        } 
+       
+        const title = findTitleById(id);
+        if (!title) {
+            res.status(404).json({message: "Title does not exist"});
+            return;
+        }
+        res.status(200).json(title);
+    } catch (error) {
+       console.log("error:", error);
+       res.status(500).json({message: "something happened trying to get the title, please try again"});
+       return;
+    }
 }
