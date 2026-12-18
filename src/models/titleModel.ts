@@ -13,10 +13,9 @@ export function findTitleByAll(name: string, type: string, release_year: number)
    return info as Title | undefined;
 }
 
-
-export function updateTitle(name: string, type: string, release_year: number, id: number): boolean {
-   const stmt = db.prepare(`UPDATE titles SET name = ?, type = ?, release_year = ? WHERE id = ?` );
-   const info = stmt.run(name, type, release_year, id);
+export function updateTitle(name: string, type: string, release_year: number, id: number, created_by: number): boolean {
+   const stmt = db.prepare(`UPDATE titles SET name = ?, type = ?, release_year = ? WHERE id = ? AND created_by = ?` );
+   const info = stmt.run(name, type, release_year, id, created_by);
    return info.changes > 0;
 }
 
@@ -25,6 +24,7 @@ export function getAllTitles(): Title[] {
    const info = stmt.all();
    return info as Title[];
 }
+
 export function findTitleById(id: number): Title | undefined {
     const stmt = db.prepare(`SELECT * FROM titles WHERE id = ?`);
     const info = stmt.get(id);
