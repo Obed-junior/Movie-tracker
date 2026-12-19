@@ -31,6 +31,17 @@ export function findTitleById(id: number): Title | undefined {
     return info as Title | undefined;
 } 
 
+export function getTitlesPage(limit: number, offset: number):  Title[] {
+   const stmt = db.prepare(`SELECT * FROM titles ORDER BY id DESC LIMIT ? OFFSET ?`);
+   return stmt.all(limit, offset) as Title[];
+}
+
+export function countTitles(): number {
+   const stmt = db.prepare(`SELECT COUNT(*) AS total FROM titles`);
+   const row = stmt.get() as { total: number };
+   return row.total;
+ }
+
    
 
 

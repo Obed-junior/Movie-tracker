@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { createTitle, findTitleByAll, findTitleById, getAllTitles, updateTitle } from "../models/titleModel";
+import { countTitles, createTitle, findTitleByAll, findTitleById, getAllTitles, getTitlesPage, updateTitle } from "../models/titleModel";
 
 
 export function titleCreating(req: Request, res: Response): void {
@@ -39,8 +39,20 @@ export function titleCreating(req: Request, res: Response): void {
 
 export function getTitles(req: Request, res: Response): void {
     try {
-        const titles = getAllTitles();
-        res.status(200).json(titles);
+        const page = Math.max(1, Math.floor(Number(req.query.page) || 1));
+        const limit = Math.min(50, Math.max(1, Math.floor(Number(req.query.limit) || 20)));
+        const offset = (page - 1) * limit;
+
+        const titles = getTitlesPage(limit, offset);
+        const total = countTitles();
+
+        res.status(200).json({
+            titles,
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit),
+        });
         return;
     } catch (error) {
         console.log("error:", error);

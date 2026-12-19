@@ -5,9 +5,9 @@ import { getTitles, titleById, titleCreating, titleUpdating } from "../controlle
 
 const router = Router();
 
-router.post("/create/title", verifyToken, validateTitle, titleCreating);
+router.post("/create", verifyToken, validateTitle, titleCreating);
 router.get("/titles", getTitles);
 router.get("/title/:id", titleById);
-router.put("/edit/title/:id", verifyToken, validateTitle, titleUpdating);
+router.put("/edit/:id", verifyToken, validateTitle, titleUpdating);
 
 export default router;
