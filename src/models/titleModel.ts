@@ -42,6 +42,12 @@ export function countTitles(): number {
    return row.total;
  }
 
+export function deleteTitle(id: number, created_by: number): boolean {
+  const stmt = db.prepare(`DELETE FROM titles WHERE id = ? AND created_by = ?`);
+  const info =  stmt.run(id, created_by);
+  return info.changes > 0;
+}
+
    
 
 

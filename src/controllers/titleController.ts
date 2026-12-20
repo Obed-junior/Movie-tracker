@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
-import { countTitles, createTitle, findTitleByAll, findTitleById, getAllTitles, getTitlesPage, updateTitle } from "../models/titleModel";
+import { countTitles, createTitle, deleteTitle, findTitleByAll, findTitleById, getAllTitles, getTitlesPage, updateTitle } from "../models/titleModel";
+
 
 
 export function titleCreating(req: Request, res: Response): void {
@@ -122,7 +123,7 @@ export function titleUpdating(req: Request, res: Response): void {
     }
        res.status(200).json({message: "Title edited"});
    } catch (error) {
-    console.log("error:", error);
+    //console.log("error:", error);
 
      if (
             error instanceof Error && 
@@ -134,4 +135,46 @@ export function titleUpdating(req: Request, res: Response): void {
     res.status(500).json({message: "something went wrong trying to edit title, please try later"});
     return;
    }
+}
+
+export function removeTitle(req: Request, res: Response): void {
+    try {
+        if (!req.params.id) {
+            res.status(400).json({message: "INVALID_INPUT"});
+            return;
+        }
+       const id = Number(req.params.id);
+       if (id < 1 || !Number.isInteger(id)) {
+        res.status(400).json({message: "INVALID_INPUT"});
+        return;
+       }
+       
+       if (!req.user?.userId || typeof req.user.userId !== "number") {
+        res.status(401).json({message: "Please sign in"});
+        return;
+       }
+       const userId = req.user?.userId;
+       const existingTitle = findTitleById(id)
+       if (!existingTitle) {
+        res.status(404).json({message: "Title not found"});
+        return;
+       }
+        
+       if (userId !== existingTitle.created_by) {
+        res.status(403).json({message: "not allowed to delete this title"});
+        return;
+       }
+       const success = deleteTitle(id, userId);
+       if (!success) {
+        res.status(500).json({message: "Something happened processing your request, please try again"});
+        return;
+       }
+       res.status(200).json({message: "Title Deleted"});
+       return;
+    } catch (error) {
+        console.log("error:", error);
+        res.status(500).json({message: "Something happened, please try again later"});
+        return;
+    }
+    
 }
